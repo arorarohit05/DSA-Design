@@ -236,6 +236,30 @@ public class TreeImpl {
 
     //.        [4]1[3]
     //
+
+    // -1000     root     +1000
+
+    public static boolean isBST(TreeNode root){
+        return validate(root, Integer.MIN_VALUE , Integer.MAX_VALUE);
+    }
+
+    // NLR
+    private static boolean validate(TreeNode root, int min, int max) {
+        if (root == null) {
+            return true;
+        }
+
+        if (root.val <= min || root.val >= max) {
+            return false; // this element is not in the correct postion ,
+        }
+
+        return validate(root.left, min, root.val) && validate(root.right, root.val, max);
+    }
+
+    //             5[--1000,1000]
+    //        true       true
+    //                  true  true
+
     static void main() {
 
         TreeNode root = new TreeNode(1);
@@ -277,6 +301,8 @@ public class TreeImpl {
         //4 5. n. 6
 
         System.out.println(lca(root, root.left,root.left.right).val);
+
+        System.out.println(isBST(root));
         // 1
         // 23
         //456
